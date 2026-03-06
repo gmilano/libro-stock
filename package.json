@@ -1,0 +1,22 @@
+{
+  "name": "libro-stock",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de stock de libros con agente IA",
+  "type": "module",
+  "scripts": {
+    "build": "prisma generate",
+    "start": "prisma migrate deploy && node api/server.js",
+    "dev": "node --watch api/server.js",
+    "seed": "node api/seed.js"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^6.5.0",
+    "@prisma/client": "^6.5.0",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "openai": "^4.86.2",
+    "pg": "^8.11.3",
+    "prisma": "^6.5.0"
+  }
+}

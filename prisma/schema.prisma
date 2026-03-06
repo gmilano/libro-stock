@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+  
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id          String    @id @default(cuid())
+  title       String
+  author      String
+  isbn        String?   @unique
+  genre       String?
+  publisher   String?
+  year        Int?
+  price       Float?
+  coverUrl    String?
+  description String?
+  stock       Int       @default(0)
+  minStock    Int       @default(5)
+  location    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  movements   StockMovement[]
+  @@index([title, author])
+}
+
+model StockMovement {
+  id        String   @id @default(cuid())
+  bookId    String
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  type      String   // "entrada" | "salida" | "ajuste"
+  quantity  Int
+  reason    String?
+  createdAt DateTime @default(now())
+  @@index([bookId])
+  @@index([createdAt])
+}
